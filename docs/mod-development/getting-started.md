@@ -5,7 +5,7 @@ Developing mods for Chivalry 2 has a few pre-requisites. After following this gu
 ## Index
 
 * [Install git](#install-git)
-* [Install UE 4.25](#install-ue-4.25)
+* [Install UE 4.25](#install-ue-425)
 * [Install the Compiler Toolset](#install-the-compiler-toolset)
 * [Set up ArgonSDK](#set-up-argonsdk)
 
@@ -48,9 +48,9 @@ Follow the [official Unreal Engine instructions](https://dev.epicgames.com/docum
 
 ## Set up ArgonSDK
 
-Download the latest ArgonSDK.zip our [Google Drive](https://drive.google.com/drive/folders/1TgnTHGF9R13zBeEnN_XdR_LM1vmmQv7B).
+Download `ArgonSDK.zip` from [Google Drive](https://drive.google.com/drive/folders/1TgnTHGF9R13zBeEnN_XdR_LM1vmmQv7B).
 
-Extract the ArgonSDK.zip to whereever you want to develop your mods. All of your mod development will take place in the location that you extract this to.
+Extract the archive to your mod development folder.
 
 Open up a command prompt in the folder you extracted the SDK to
 
@@ -61,4 +61,4 @@ git submodule update --recursive --remote
 git pull
 ```
 
-From here, you should be able to open the Unreal project called "TBL" and get started!
+Open the `TBL` Unreal project. Continue with the [ArgonSDK Field Guide](field-guide/index.md) for tutorials.

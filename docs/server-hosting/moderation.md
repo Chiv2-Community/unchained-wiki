@@ -1,40 +1,27 @@
-# Server Moderation
+# Server moderation
 
-This guide explains how to moderate your Chivalry 2 Unchained server by managing players through the RCON console.
+The launcher's running-server view provides **Change Map** and **Start Next Map**. For player commands, use the command interface supported by your plugin build. Keep RCON on the host; never forward TCP 9001 to the internet.
 
-## Kicking and Banning Players
+## Identify a player
 
-To kick or ban a player from your server, follow these steps:
+Open the [in-game console](setup-guide.md#invite-players), enter `ListPlayers` and press Enter. If the game copies the result, paste it into a text editor **on the machine that ran the command**. Check the name and ID together before taking action. Player lists may contain addresses and other identifiers; keep them private.
 
-1. In the server's RCON console, run the `listplayers` command
-    - This copies all player information to your clipboard
+## Plugin v1.0.1
 
-2. Open a text editor (like Notepad), right-click, and select "Paste"
-    - This will show a list of all players with their IDs
+If your server opens a separate plugin console, type `help` there to see its commands. Enter `ListPlayers` there to request the host's player list. The server passes unrecognized commands to the game. Native commands such as `KickById` depend on the game build. Check the command syntax on your host before acting. The role and ban commands below require a newer plugin.
 
-3. Find the ID of the player you want to moderate
-    - The ID appears to the right of their username in ALL CAPS
+## Hosts with signed admission and local roles
 
-4. In the RCON console, use one of these commands:
-    - To kick: `KickById PLAYER_ID`
-    - To ban: `BanById PLAYER_ID`
+These commands describe the plugin's development branch, **after v1.0.1**. Check your DLL revision before using them. See [host-managed permissions](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/permissions.md) to grant the appropriate role.
 
-5. Press Enter to execute the command
+As an authorized admin in the in-game console, use the `PlayFabPlayerId` column. Replace `ABCD1234` with the actual ID. A ban needs a positive whole number of hours or `permanent`.
 
-## Example
+| Action | Example |
+| --- | --- |
+| Ban an account for one day | `BanById ABCD1234 24 "Repeated team damage"` |
+| Ban by exact name | `BanByName "Example Player" 24` |
+| Remove an account ban | `UnbanById ABCD1234` |
 
-If you see a player named "ToxicPlayer" causing problems:
+`banlist`, `banhistory`, `bandetails`, `BanByIp` and `UnbanByIp` require the dedicated server's own standard input. They aren't RCON, chat or Discord commands. The launcher CLI streams server output but closes the game's input, so typing them in that terminal won't work.
 
-1. Run `listplayers` in RCON
-2. Paste the results in Notepad
-3. Find a line like: `ToxicPlayer (ABCD1234)`
-4. To kick them, type in RCON: `KickById ABCD1234`
-5. To ban them, type in RCON: `BanById ABCD1234`
-
-## Additional Commands
-
-- `UnbanById PLAYER_ID` - Removes a player from the ban list
-- `listbans` - Shows all currently banned players
-
-!!! note
-    Bans are stored locally on your server. If you reset your server configuration, you may lose your ban list.
+By default, bans are in `unchained\hosting\ban-list.jsonl` inside the server's Saved folder. Role grants are shared across profiles in `%LOCALAPPDATA%\Chivalry 2\unchained\hosting\permissions.json`. Back up both before moving a host. See [ban storage and command details](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/signed-admission.md#ban-list).

@@ -1,64 +1,32 @@
-# Mod Setup Guide
+# Set up mods
 
-This guide explains how to install mods for Chivalry 2 Unchained. Before proceeding, make sure you have already installed the Unchained Launcher by following the [Installation Guide](installation.md).
+Use **Mod Manager** in the [Windows launcher](installation.md) to choose pak mods. If you use a terminal, see [selecting mods on the CLI](launch-options.md#select-a-mod-and-its-server-actor).
 
-## Method 1: Using the Launcher's Mod Manager (Recommended)
+## Enable a registered mod
 
-The easiest way to install and manage mods is through the Unchained Launcher's built-in Mod Manager.
+1. Open **Mod Manager**. Select **Refresh Mod List** if a new release is missing.
+2. Find your mod. Clicking its name opens the project's page. Click **Enable** or select a specific version from the dropdown. When you see **Disable**, the mod is enabled.
+3. Check the other entries. A **Dependency** is included because another mod needs it. To stop using a mod you selected, click **Disable**.
+4. Choose **Home → Chivalry 2 Unchained**. The launcher prepares the selected files at launch. Review any download or file prompts.
 
-1. Open the Unchained Launcher
-2. Navigate to the **Mod Manager** tab
-3. Browse the list of available mods
-4. Select a mod, then select `Enable` to enable the latest version.
-5. To select a specific version of a mod:
-    - Click on the version dropdown menu next to the mod
-    - Select your desired version from the list
+**Refresh Mod List** fetches the catalog. **Update Mods** checks for updates to your selections. Review versions before launching, especially if you need to match a server.
 
-The Mod Manager automatically handles downloading, installation, and version management for you. It will also notify you when updates are available for your installed mods.
+## Use a mod on a server
 
-## Method 2: Manual Installation
+Installing a pak makes its content available. Some mods also need a **server actor**, a piece of game logic the host must activate.
 
-If you prefer to install mods manually or have a mod that isn't available in the Mod Manager, follow these steps:
+1. Enable the mod, then select your configuration under **Servers**.
+2. Under **Server Mod Actors**, check the actors the author recommends for that server. A map-only mod may have no actor.
+3. For custom maps, add the map to **Base Configuration → Map Rotation**. [Launch the server](../server-hosting/setup-guide.md) and check the running map and mod behavior.
 
-1. Locate your Chivalry 2 installation directory
-    - Common locations are `C:\Program Files\Epic Games\Chivalry2` or `C:\Program Files (x86)\Steam\steamapps\common\Chivalry 2`. If you use custom install directories their location 
-      will be different.
-   
-2. Navigate to the Paks directory:
-   ```
-   [Chivalry 2 installation path]\TBL\Content\Paks
-   ```
+## Manually installed paks
 
-3. Place the mod `.pak` file directly into this directory
-    - Ensure the file has the correct `.pak` extension
-    - Do not modify the filename unless instructed to do so by the mod creator
+Only use files from a source you trust. Keep a backup outside the game folders. For the v1.0.2 GUI, **Help → Open Pak Directory** opens the installation's pak folder. Follow the mod author's instructions. Use **Scan unmanaged mods** when available to discover local actors and maps.
 
-4. Launch the game through the Unchained Launcher to use the installed mods
+If the launcher finds files it doesn't manage, check the listed folder and names:
 
-## Managing Manually Installed Mods
+- **Keep** leaves the files in place. The launcher may recognize and manage a matching release.
+- **Remove** deletes the listed paks and matching `.sig` files.
+- **Cancel** stops the launch so you can check the files or back them up.
 
-To disable a manually installed mod:
-
-- Remove the `.pak` file from the Paks directory, or
-- Rename the file by adding `.disabled` to the end (e.g., `MyMod.pak.disabled`)
-
-To update a manually installed mod:
-
-- Delete the old version of the mod
-- Place the new version in the Paks directory
-
-## Troubleshooting
-
-If you encounter issues with mods:
-
-- Ensure you're running the game through the Unchained Launcher
-- Try disabling other mods to check for conflicts
-- Verify the mod file is properly placed in the correct directory
-- Join our [Discord](https://discord.gg/chiv2unchained) for community support
-
-## Finding Mods
-
-Mods can be found:
-
-- In the Unchained Launcher's Mod Manager
-- Through our [Discord](https://discord.gg/chiv2unchained) community
+Avoid installing the same mod manually and through **Mod Manager**. If a managed mod is causing problems, disable it in the launcher and relaunch. A native plugin (`.dll`) can run code on your machine. A pak approval does not authorize a DLL.

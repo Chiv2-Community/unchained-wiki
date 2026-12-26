@@ -7,8 +7,11 @@ This guide explains how to configure network settings for your Chivalry 2 Unchai
 
 ## Configuration File Locations
 
-- Engine.ini: `%localappdata%/Chivalry 2/Saved_UnchainedServer/Config/WindowsNoEditor/Engine.ini`
-- Game.ini: `%localappdata%/Chivalry 2/Saved_UnchainedServer/Config/WindowsNoEditor/Game.ini`
+On Windows the folder is `%LOCALAPPDATA%\Chivalry 2\Saved_<suffix>\Config\WindowsNoEditor`. The GUI derives the suffix from the server name: `My Server` becomes `My_Server`. A [CLI server](../unchained-launcher/launch-options.md#host-a-practice-server) defaults to `UnchainedCLI` unless you set `--saved-dir-suffix`. Use the account running the server.
+
+1. In File Explorer, open `%LOCALAPPDATA%\Chivalry 2` and back up the server's existing configuration folder. **Open INI Folder** in v1.0.2 first writes the current launcher settings to disk.
+2. In **Servers**, select your configuration and click **Open INI Folder**.
+3. Edit `Engine.ini`, `Game.ini` or `GameUserSettings.ini`. Save your changes and click **Reload INI** before restarting.
 
 ## Engine.ini Settings
 
@@ -70,7 +73,7 @@ For more UE4 network settings, see the [Unreal Engine Networking Documentation](
 | IdleKickTimerSpectate | Time in seconds before an idle player is moved to spectator (0 to disable) | 0.000000 |
 | IdleKickTimerDisconnect | Time in seconds before an idle player is disconnected (0 to disable) | 0.000000 |
 | Maplist | A map to include in the rotation (add multiple lines for multiple maps) | FFA_Wardenglade |
-| MapListIndex | Index of the current map in rotation (-1 for random start) | -1 |
+| MapListIndex | Index of the map in rotation; 0 selects the first map | 0 |
 | bHorseCompatibleServer | Enables or disables horses on the server | true |
 | TeamBalanceOptions | Team balance settings for player count ranges (MinNumPlayers, MaxNumPlayers, AllowedNumPlayersDifference) | (MinNumPlayers=0,MaxNumPlayers=32,AllowedNumPlayersDifference=2) |
 | AutoBalanceOptions | Auto-balance settings for player count ranges (MinNumPlayers, MaxNumPlayers, AllowedNumPlayersDifference) | (MinNumPlayers=0,MaxNumPlayers=24,AllowedNumPlayersDifference=1) |
@@ -139,7 +142,7 @@ For more UE4 network settings, see the [Unreal Engine Networking Documentation](
     ```
 
 !!! note "Important"
-    This setting is necessary for initial setup of headless servers to bypass the Terms of Service prompt. If your server isn't starting, this is likely the cause.
+    The launcher supplies this setting and `FirstLoadCompleted=True` under `[/Script/TBL.TBLGameInstance]` for server startup.
 
 ### `[/Script/TBL.LTSGameMode]`
 
@@ -205,5 +208,5 @@ For more UE4 network settings, see the [Unreal Engine Networking Documentation](
     FrameRateLimit=80.000000
     ```
 
-!!! important "FPS Synchronization"
-    MaxFPS is important and should be advertised in your server name. Players will need to match this FPS to avoid desync issues.
+!!! note "Desync Patch"
+    The GUI disables **FPS Limit** while **Desync Patch** is on. Check that setting before troubleshooting a frame cap.
