@@ -1,378 +1,191 @@
-# mod.json Generator
+# Generate mod.json
 
-Use this interactive form to generate a properly formatted `mod.json` file for your Chivalry 2 mod. Simply fill in the fields below and click "Generate mod.json" to create your configuration file.
+Use this form for a **pak mod**. Fill in the first three fields, then click **Generate mod.json**. Copy or download the result and [commit it before you tag the release](newbies-guide.md#2-add-the-mod-description).
+
+The registry fills in the source repository and version from your release and scans the pak for maps and blueprints. This form runs in your browser. It doesn't check the registry or submit a request. [Validate your metadata and dependencies](https://github.com/Chiv2-Community/zero-infra-mod-registry/blob/main/docs/mod/README.md#metadata-workflow) before publishing.
 
 <div class="mod-json-generator">
   <form id="modJsonForm">
-    <div class="form-group">
-      <label for="repoUrl">Repository URL *</label>
-      <input type="text" id="repoUrl" required placeholder="https://github.com/yourusername/your-mod-repo">
-    </div>
-
-    <div class="form-group">
-      <label for="modName">Mod Name *</label>
-      <input type="text" id="modName" required placeholder="Your Mod Name">
-    </div>
-
-    <div class="form-group">
-      <label for="modDescription">Description *</label>
-      <textarea id="modDescription" required placeholder="A short description of your mod"></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="modType">Mod Type *</label>
-      <select id="modType" required>
-        <option value="Client">Client - Client-side only</option>
-        <option value="Server">Server - Server-side only</option>
-        <option value="Shared">Shared - Client and server components</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="modAuthors">Authors *</label>
-      <input type="text" id="modAuthors" required placeholder="Your Name (comma-separated for multiple authors)">
-    </div>
-
-    <div class="form-group">
-      <label for="homePage">Home Page (optional)</label>
-      <input type="text" id="homePage" placeholder="https://yourdocsite.com">
-    </div>
-
-    <div class="form-group">
-      <label for="imageUrl">Image URL (optional)</label>
-      <input type="text" id="imageUrl" placeholder="https://example.com/mod-image.png">
-    </div>
-
-    <div class="form-group">
-      <label>Tags</label>
-      <div class="checkbox-group">
-        <label><input type="checkbox" name="modTags" value="Mutator"> Mutator - Gameplay modifications</label>
-        <label><input type="checkbox" name="modTags" value="Map"> Map - Levels/maps</label>
-        <label><input type="checkbox" name="modTags" value="Cosmetic"> Cosmetic - Visual modifications</label>
-        <label><input type="checkbox" name="modTags" value="Audio"> Audio - Sound/music</label>
-        <label><input type="checkbox" name="modTags" value="Model"> Model - 3D models</label>
-        <label><input type="checkbox" name="modTags" value="Weapon"> Weapon - Weapon mods</label>
-        <label><input type="checkbox" name="modTags" value="Doodad"> Doodad - Game extensions</label>
-        <label><input type="checkbox" name="modTags" value="Library"> Library - Frameworks/libraries</label>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label>Dependencies</label>
-      <div id="dependenciesContainer">
-        <div class="dependency-row">
-          <input type="text" class="dep-repo" placeholder="Repository URL (e.g., https://github.com/Chiv2-Community/Unchained-Mods)" value="https://github.com/Chiv2-Community/Unchained-Mods">
-          <input type="text" class="dep-version" placeholder="Version (e.g., 0.1.0)" value="0.1.0">
-          <button type="button" class="remove-dep" style="display:none;">Remove</button>
-        </div>
-        <div class="dependency-row">
-          <input type="text" class="dep-repo" placeholder="Repository URL (e.g., https://github.com/Chiv2-Community/Unchained-Mods)">
-          <input type="text" class="dep-version" placeholder="Version (e.g., 0.1.0)">
-          <button type="button" class="remove-dep" style="display:none;">Remove</button>
-        </div>
-      </div>
-      <button type="button" id="addDependency">Add Dependency</button>
-    </div>
-
-    <div class="form-group">
-      <label for="maps">Maps (comma-separated list)</label>
-      <input type="text" id="maps" placeholder="Map1, Map2">
-      <small>List of maps this mod provides (if any)</small>
-    </div>
-
-    <div class="form-group">
-      <label>
-        <input type="checkbox" id="actorMod">
-        Actor Mod (Check if your mod affects actors)
-      </label>
-    </div>
-
-    <button type="submit" class="generate-button">Generate mod.json</button>
+    <label for="modName">Mod name</label>
+    <input id="modName" required placeholder="Practice Yard">
+    <label for="modDescription">Description</label>
+    <textarea id="modDescription" rows="3" required placeholder="A small practice map."></textarea>
+    <label for="modAuthors">Authors (separate names with commas)</label>
+    <input id="modAuthors" required placeholder="Your name, Co-author">
+    <label for="iconUrl">Icon URL (optional)</label>
+    <input type="url" id="iconUrl" placeholder="https://example.com/icon.png">
+    <label for="imageUrls">Screenshot URLs (optional, one per line)</label>
+    <textarea id="imageUrls" rows="2" placeholder="https://example.com/screenshot.png"></textarea>
+    <fieldset>
+      <legend>Dependencies (optional)</legend>
+      <p>Only add packages your mod needs. <a href="#find-a-dependency">Find the repository and stable version</a> first. Players must explicitly enable native DLLs.</p>
+      <div id="dependenciesContainer"></div>
+      <button type="button" class="md-button" data-kind="mod_dependencies">Add pak dependency</button>
+      <button type="button" class="md-button" data-kind="plugin_dependencies">Add DLL dependency</button>
+    </fieldset>
+    <button type="submit" class="md-button md-button--primary">Generate mod.json</button>
   </form>
-
-  <div id="outputContainer" style="display:none;">
-    <h3>Generated mod.json</h3>
+  <template id="dependency">
+    <fieldset>
+      <legend></legend>
+      <label>Repository URL
+        <input class="dep-repo" type="url" required placeholder="https://github.com/Owner/Repository">
+      </label>
+      <label>Version
+        <input class="dep-version" required placeholder="1.2.3">
+      </label>
+      <button type="button" class="md-button remove-dep">Remove</button>
+    </fieldset>
+  </template>
+  <div id="outputContainer" hidden>
+    <h2>Generated mod.json</h2>
     <pre><code id="generatedJson"></code></pre>
-    <button id="copyButton">Copy to Clipboard</button>
-    <button id="downloadButton">Download mod.json</button>
+    <button type="button" class="md-button" id="copyButton">Copy to Clipboard</button>
+    <button type="button" class="md-button" id="downloadButton">Download mod.json</button>
+    <p id="copyStatus" role="status"></p>
   </div>
+  <noscript>Enable JavaScript to use the generator, or copy the example in the first release guide.</noscript>
 </div>
 
+## Find a dependency
+
+1. Open the list of [pak packages](https://github.com/Chiv2-Community/C2ModRegistry/tree/main/package_db/packages) or [DLL packages](https://github.com/Chiv2-Community/C2ModRegistry/tree/main/dll_db/packages). Choose the owner's folder, then the package's `.json` file.
+2. Find `repo_url` under `latest_release_info`. Under `releases`, find the `tag` of the version you tested.
+3. In the form, click **Add pak dependency** or **Add DLL dependency**. Paste the repository URL and a stable tag such as `v1.2.3`. For a prerelease or version range, edit the generated file before committing.
+
 <style>
-.mod-json-generator {
-  max-width: 800px;
-  margin: 2rem auto;
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-group label {
+.mod-json-generator label, .mod-json-generator legend {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-top: 1em;
   font-weight: 600;
 }
-
-.form-group small {
+.mod-json-generator input, .mod-json-generator textarea {
   display: block;
-  margin-top: 0.25rem;
-  color: var(--md-default-fg-color--light);
-  font-size: 0.85rem;
-}
-
-.form-group input[type="text"],
-.form-group textarea,
-.form-group select {
   width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background-color: var(--md-default-bg-color);
+  margin-top: .3em;
+  padding: .55em;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: .2em;
+  background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
-  border-radius: 4px;
-  font-size: 1rem;
-}
-
-.form-group textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.checkbox-group {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0.5rem;
-}
-
-.checkbox-group label {
-  display: flex;
-  align-items: center;
+  font: inherit;
   font-weight: normal;
 }
-
-.checkbox-group input[type="checkbox"] {
-  margin-right: 0.5rem;
+.mod-json-generator fieldset {
+  min-width: 0;
+  margin: 1em 0;
+  padding: 0 1em 1em;
+  border: 1px solid var(--md-default-fg-color--lighter);
 }
-
-.dependency-row {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.dep-repo {
-  flex: 2;
-}
-
-.dep-version {
-  flex: 1;
-}
-
-.remove-dep {
-  background: var(--md-accent-fg-color);
-  color: var(--md-accent-bg-color);
-  border: none;
-  padding: 0.5rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-#addDependency {
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.generate-button {
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 1.1rem;
-  width: 100%;
-}
-
-#outputContainer {
-  margin-top: 2rem;
-  padding: 1rem;
-  background: var(--md-code-bg-color);
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 4px;
-}
-
-#outputContainer pre {
-  background: var(--md-code-bg-color);
-  color: var(--md-code-fg-color);
-  padding: 1rem;
-  border-radius: 4px;
-  overflow-x: auto;
-  margin: 0;
-}
-
-#outputContainer pre code {
-  background: transparent;
-  color: var(--md-code-fg-color);
-  padding: 0;
-}
-
-#copyButton, #downloadButton {
-  margin-right: 1rem;
-  margin-top: 1rem;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-#copyButton {
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-}
-
-#downloadButton {
-  background: var(--md-default-fg-color--light);
-  color: var(--md-default-bg-color);
-}
-
-/* Ensure buttons are visible on hover */
-button:hover {
-  opacity: 0.9;
-}
-
-/* Style for dark mode */
-[data-md-color-scheme="slate"] {
-  .form-group input[type="text"],
-  .form-group textarea,
-  .form-group select {
-    border-color: var(--md-default-fg-color--lighter);
-  }
+.mod-json-generator .md-button {
+  margin: .5em 0;
+  padding: .55em .8em;
 }
 </style>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+(() => {
   const form = document.getElementById('modJsonForm');
-  const outputContainer = document.getElementById('outputContainer');
-  const generatedJson = document.getElementById('generatedJson');
-  const copyButton = document.getElementById('copyButton');
-  const downloadButton = document.getElementById('downloadButton');
-  const addDependencyButton = document.getElementById('addDependency');
-  const dependenciesContainer = document.getElementById('dependenciesContainer');
+  const dependencies = document.getElementById('dependenciesContainer');
+  const output = document.getElementById('outputContainer');
+  const code = document.getElementById('generatedJson');
+  const status = document.getElementById('copyStatus');
+  const value = id => document.getElementById(id).value.trim();
+  const splitList = (text, separator) => text.split(separator).map(s => s.trim()).filter(Boolean);
+  const invalidate = () => { output.hidden = true; status.textContent = ''; };
 
-  // Add dependency row
-  addDependencyButton.addEventListener('click', function() {
-    const newRow = document.createElement('div');
-    newRow.className = 'dependency-row';
-    newRow.innerHTML = `
-      <input type="text" class="dep-repo" placeholder="Repository URL">
-      <input type="text" class="dep-version" placeholder="Version">
-      <button type="button" class="remove-dep">Remove</button>
-    `;
-    dependenciesContainer.appendChild(newRow);
-    updateRemoveButtons();
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    invalidate();
   });
-
-  // Remove dependency row
-  dependenciesContainer.addEventListener('click', function(e) {
-    if (e.target.classList.contains('remove-dep')) {
-      e.target.parentElement.remove();
-      updateRemoveButtons();
-    }
-  });
-
-  function updateRemoveButtons() {
-    const rows = dependenciesContainer.querySelectorAll('.dependency-row');
-    rows.forEach((row, index) => {
-      const removeBtn = row.querySelector('.remove-dep');
-      removeBtn.style.display = rows.length > 1 ? 'block' : 'none';
+  form.querySelectorAll('button[data-kind]').forEach(button => {
+    button.addEventListener('click', () => {
+      const row = document.getElementById('dependency').content.firstElementChild.cloneNode(true);
+      row.dataset.kind = button.dataset.kind;
+      row.querySelector('legend').textContent = row.dataset.kind === 'mod_dependencies'
+        ? 'Pak dependency' : 'DLL dependency';
+      row.querySelector('.remove-dep').addEventListener('click', () => {
+        row.remove();
+        invalidate();
+        button.focus();
+      });
+      dependencies.appendChild(row);
+      invalidate();
+      row.querySelector('input').focus();
     });
+  });
+
+  function problem(field, message) {
+    field.setCustomValidity(message);
+    field.reportValidity();
   }
 
-  // Form submission
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
+  function validMedia(text) {
+    try {
+      const url = new URL(text);
+      return url.protocol === 'https:' && !url.username && !url.password && !/\s/.test(text);
+    } catch {
+      return false;
+    }
+  }
 
-    // Get form values
-    const repoUrl = document.getElementById('repoUrl').value;
-    const modName = document.getElementById('modName').value;
-    const modDescription = document.getElementById('modDescription').value;
-    const modType = document.getElementById('modType').value;
-    const modAuthors = document.getElementById('modAuthors').value.split(',').map(author => author.trim());
-    const homePage = document.getElementById('homePage').value || null;
-    const imageUrl = document.getElementById('imageUrl').value || null;
-
-    // Get tags
-    const tags = Array.from(document.querySelectorAll('input[name="modTags"]:checked'))
-      .map(checkbox => checkbox.value);
-
-    // Get dependencies
-    const dependencies = [ ];
-    document.querySelectorAll('.dependency-row').forEach(row => {
-      const repo = row.querySelector('.dep-repo').value.trim();
-      const version = row.querySelector('.dep-version').value.trim();
-      if (repo && version) {
-        dependencies.push({ repo_url: repo, version: version });
-      }
-    });
-
-    // Get maps and options
-    const mapsInput = document.getElementById('maps').value.trim();
-    const maps = mapsInput ? mapsInput.split(',').map(m => m.trim()).filter(m => m) : [];
-    const actorMod = document.getElementById('actorMod').checked;
-
-    // Create mod.json object
-    const modJson = {
-      repo_url: repoUrl,
-      name: modName,
-      description: modDescription,
-      ...(homePage && { home_page: homePage }),
-      ...(imageUrl && { image_url: imageUrl }),
-      mod_type: modType,
-      authors: modAuthors,
-      dependencies: dependencies,
-      tags: tags,
-      maps: maps,
-      options: {
-        actor_mod: actorMod
-      }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const mod = {
+      name: value('modName'),
+      description: value('modDescription'),
+      authors: splitList(value('modAuthors'), ','),
+      mod_dependencies: [],
+      plugin_dependencies: []
     };
+    if (!mod.name) return problem(form.elements.modName, 'Enter a mod name.');
+    if (!mod.description) return problem(form.elements.modDescription, 'Enter a description.');
+    if (!mod.authors.length) return problem(form.elements.modAuthors, 'Enter at least one author.');
+    const icon = value('iconUrl');
+    const images = splitList(value('imageUrls'), '\n');
+    const message = 'Use a public HTTPS URL with no credentials or spaces.';
+    if (icon && !validMedia(icon)) return problem(form.elements.iconUrl, message);
+    if (!images.every(validMedia)) return problem(form.elements.imageUrls, message);
+    if (icon) mod.icon_url = icon;
+    if (images.length) mod.image_urls = images;
 
-    // Display the generated JSON
-    generatedJson.textContent = JSON.stringify(modJson, null, 2);
-    outputContainer.style.display = 'block';
-    outputContainer.scrollIntoView({ behavior: 'smooth' });
+    for (const row of dependencies.children) {
+      const repo = row.querySelector('.dep-repo');
+      const version = row.querySelector('.dep-version');
+      const kind = row.dataset.kind;
+      const url = repo.value.trim();
+      const valid = kind === 'mod_dependencies'
+        ? /^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(url)
+        : /^https:\/\/github\.com\/[\w-]+\/[\w-]+$/.test(url);
+      if (!valid || /(\.git|\/\.{1,2})$/i.test(url)) {
+        return problem(repo, 'Use https://github.com/Owner/Repository without a trailing slash or .git. DLL repository names cannot contain dots.');
+      }
+      const tag = version.value.trim();
+      if (!/^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(tag)) {
+        return problem(version, 'Use a stable version like 1.2.3. For prereleases or ranges, edit the generated file.');
+      }
+      mod[kind].push({repo_url: url, version: tag});
+    }
+    code.textContent = JSON.stringify(mod, null, 2);
+    output.hidden = false;
+    output.scrollIntoView({block: 'nearest'});
   });
 
-  // Copy to clipboard
-  copyButton.addEventListener('click', function() {
-    navigator.clipboard.writeText(generatedJson.textContent)
-      .then(() => {
-        copyButton.textContent = 'Copied!';
-        setTimeout(() => {
-          copyButton.textContent = 'Copy to Clipboard';
-        }, 2000);
-      })
-      .catch(err => {
-        console.error('Failed to copy:', err);
-      });
+  document.getElementById('copyButton').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Copied mod.json.';
+    } catch {
+      status.textContent = 'Select and copy the JSON above, or download the file.';
+    }
   });
-
-  // Download mod.json
-  downloadButton.addEventListener('click', function() {
-    const blob = new Blob([generatedJson.textContent], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'mod.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  document.getElementById('downloadButton').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([code.textContent], {type: 'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'mod.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-});
+})();
 </script>

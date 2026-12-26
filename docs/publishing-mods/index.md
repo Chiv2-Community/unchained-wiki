@@ -1,64 +1,20 @@
-# Publishing Mods to the Registry
+# Publish a mod to the launcher
 
-Welcome to the mod publishing guide! This page will help you choose the right guide based on your experience level with Git and GitHub.
+Players find approved releases in **Mod Manager**. Your public GitHub repository hosts the files. [C2ModRegistry](https://github.com/Chiv2-Community/C2ModRegistry#register-a-release) records each approved release so the launcher can find it.
 
-## Choose Your Path
+## Choose a guide
 
-### Are you new to Git and GitHub?
+- **First time on GitHub:** [Publish a pak in your browser](newbies-guide.md). You'll need a GitHub account and a finished `.pak`. No Git installation required.
+- **Already using Git:** [Prepare the metadata, tag a commit and request approval](experienced-guide.md).
+- **Need a `mod.json` file:** [Generate one from your mod details](mod-json-generator.md).
+- **Publishing a native DLL:** Prepare `plugin.json` using the [plugin guide](https://github.com/Chiv2-Community/zero-infra-mod-registry/blob/main/docs/plugin/README.md) and use [Add DLL Release to Registry](https://github.com/Chiv2-Community/C2ModRegistry/issues/new?template=add-dll-release.md). If the release has multiple DLLs, set `dll_file` to the exact filename.
 
-If you've never used Git before or are uncomfortable with command line tools, start with our comprehensive newbie guide:
+A release with both a pak and a DLL needs two requests. If the pak depends on the DLL, wait for the DLL to be approved and registered first.
 
-👉 **[Publishing Mods - GitHub Newbies Guide](newbies-guide.md)**
+## Publishing a pak
 
-This guide includes:
-- Step-by-step Git installation instructions
-- Basic Git command explanations
-- Detailed GitHub account setup
-- Common troubleshooting tips
+1. Commit `mod.json` at the top level of your repository. It describes your mod and its dependencies.
+2. Publish a GitHub release with a version tag such as `v1.0.0`. Attach exactly one `.pak` file to that release.
+3. Request approval for **that tag**. Watch the registry issue for a pull request. Each update needs its own release, request and review.
 
-### Already comfortable with Git and GitHub?
-
-If you regularly use Git and GitHub and understand concepts like branches, commits, and pull requests, use our streamlined experienced user guide:
-
-👉 **[Publishing Mods - GitHub Experienced Guide](experienced-guide.md)**
-
-This guide provides:
-- Quick-start instructions
-- Command-line snippets
-
-## Not Sure Which to Choose?
-
-### You should use the newbie guide if:
-- You've never used Git before
-- You're not comfortable with the command line
-- You've never created a GitHub repository
-- You need detailed explanations of each step
-- You prefer visual guidance over command-line instructions
-
-### You should use the experienced guide if:
-- You use Git regularly
-- You're comfortable creating repositories and releases
-- You understand version control concepts
-- You want quick, concise instructions
-
-## General Publishing Overview
-
-Regardless of which guide you choose, the general process involves:
-
-1. Setting up your mod in a Git repository
-2. Creating a proper `mod.json` configuration file (💡 **[Use the mod.json generator](mod-json-generator)** for an easy way to create this file!)
-3. Creating a GitHub release with your mod files
-4. Submitting your repository to the C2ModRegistry
-5. Waiting for approval from the registry maintainers
-
-Both guides cover these steps, but with different levels of detail based on your experience.
-
-## Need More Help?
-
-If you're still unsure which guide to use or need additional assistance:
-
-- Join the [Chivalry 2 Unchained Discord](https://discord.gg/chiv2unchained) for community support
-- Check the [troubleshooting section](publishing-mods-github-newbies-guide.md#troubleshooting) in the newbie guide
-- Ask for help in the C2ModRegistry discussions
-
-Choose the guide that best matches your experience level and start publishing your mods today!
+If a request fails, see [troubleshooting](newbies-guide.md#troubleshooting). For help with a specific error, share the public issue link on [Discord](https://discord.gg/chiv2unchained).
