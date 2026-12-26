@@ -26,7 +26,7 @@ The table shows defaults. If you change a port under **Server Details**, use tha
 
 - **Same network:** Allow the game and ping ports on the host's private network firewall. LAN play doesn't require router port forwarding.
 - **Over the internet:** Allow the game and ping ports in the host firewall. If the host is behind a router doing address translation, forward those two UDP ports to the host's LAN address. Check any hosting-provider firewall too. You need a reachable address; a shared provider address can prevent incoming connections.
-- **Multiple servers:** Assign each one its own profile and unused ports. Do not expose RCON or A2S to the internet.
+- **Multiple servers:** Assign each one its own profile and unused ports. The Epic Games Store may prevent a second instance. If that happens, use a separate machine for the client. Do not expose RCON or A2S to the internet.
 
 ## Invite players
 
@@ -47,6 +47,7 @@ Internet players need your public address. Test with a friend outside your netwo
 
 - **A2S times out:** It can take time to load the map. If status stays blank, check that the game is still running, the query port is unused by other servers and the selected map is installed. Retry with a built-in map and no optional mods.
 - **Server runs but isn't listed:** Check **Show in Server Browser** or CLI `--register`. Check the plugin log for registration errors. If players can see the listing but can't join, check the game port, firewall and advertised address.
+- **Game port conflicts or severe lag:** Check for another process using UDP 7777. On NFO hosts, try an unused game port such as 7778. Update the firewall, any router forwarding and the address you give players.
 - **Launch server is disabled:** **Desync Patch** requires a headless launch and disables the FPS limit control. Use **Launch Headless Server**, or turn off the patch before launching with graphics.
 - **Settings stopped working:** Stop that server. Back up the [affected profile](configuration.md#configuration-file-locations) in File Explorer **before** using **Open INI Folder**. Restore known-good files and select **Reload INI**. Keep other profiles, saved data and moderation files intact.
 

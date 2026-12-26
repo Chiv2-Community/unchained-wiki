@@ -81,6 +81,33 @@ The **CLI** column shows what to type before `--`. The last column explains the 
 
 Keep all four ports different. See [hosting and firewall settings](../server-hosting/setup-guide.md#network-access) before inviting players. A listing alone doesn't make a server reachable.
 
+## Choose plugin updates and the server browser
+
+These settings affect both clients and servers. Use the **Settings** tab in the Windows launcher or put the CLI flags before `--`.
+
+| Windows launcher | CLI | When to use it |
+| --- | --- | --- |
+| General Settings → clear **Enable Automatic Plugin Updates and Downloads** | `--no-plugin-update` | Use an existing install or cache. A missing required DLL can prevent launch. |
+| General Settings → **Enable Unstable Plugin Releases** | `--allow-unstable-plugin` | Test prereleases with downloads enabled. This doesn't build a DLL from source. |
+| Advanced Settings → **Server Browser Backend** (read-only in v1.0.2) | `--server-browser-backend https://browser.example` | For a custom service, substitute its real URL on both client and server. Leave this out to use the community service. |
+
+## Configure a host
+
+**Discord:** Open **Servers → Advanced → Discord Integration**. Supply **Bot Token** and at least one numeric channel ID. For example, **General Channel ID** corresponds to `--discord-general-channel-id ID` with `--discord-bot-token TOKEN` before `--`. Clear **Mention Admins** or pass `--discord-mention-admins false` to suppress mentions. Keep the token out of shared command history, screenshots and logs.
+
+**Bans:** Clearing **Advanced → Use Backend Banlist** corresponds to `--no-backend-banlist` before `--`. This suppresses a legacy flag. Newer builds enforce local bans independently.
+
+### Separate admin access for a practice server
+
+This requires a development plugin with [host-managed permissions](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/permissions.md). Check the revision in the plugin startup log. The registered v1.0.1 DLL predates these options.
+
+By default, profiles share role grants but have separate ban lists. To isolate the practice server's roles, create a private folder writable by the server account. Substitute your path below.
+
+- **GUI:** Put `--permissions-file "C:\Chiv2Host\Practice\permissions.json"` in that server's **Advanced → Additional CLI Arguments**.
+- **CLI:** In the [practice command](#host-a-practice-server), replace the final `-- --mod-map-batch 64` with `-- --permissions-file "C:\Chiv2Host\Practice\permissions.json"`.
+
+A new file starts with no remote grants. Follow [role assignments](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/permissions.md#role-assignments) to grant access to a verified player. For Discord commands, the development plugin uses [role mappings](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/discord-delivery.md) instead of **Admin Role ID**. A mention alone grants no commands.
+
 ## Select a mod and its server actor
 
 In the GUI, [enable the mod and select its actors](mod-setup.md#use-a-mod-on-a-server). In the CLI, look up the exact release tag and the **Blueprints** section:
@@ -104,6 +131,6 @@ For multiple paks or actors, use each flag once followed by space-separated valu
 - **Game exits after a scan:** If the plugin reports “Build info saved. Please restart the application,” rerun the same command. A Proton client retries once automatically.
 - **Wrong settings or locked profile:** CLI servers default to `Saved_UnchainedCLI` and clients to `Saved_unchained`. Choose a different suffix for each simultaneous launch. Stick to letters, digits and underscores.
 - **No separate console:** The CLI sends game output to the terminal and suppresses a second console. Look under the profile's `Logs` folder for `unchained.log`. For custom logging, forward `--log4rs-yaml "C:\Logs\logging.yaml"` after creating that file. See [logging examples](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/logging.md).
-- **Version mismatch:** Building the CLI doesn't install a development DLL. The registered plugin v1.0.1 predates signed admission, host-managed permissions and `--discord-role-map`. On newer builds, use [host permissions](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/permissions.md) and [Discord roles](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/discord-delivery.md). The old backend banlist setting does not control local bans.
+- **Version mismatch:** Building the CLI doesn't install a development DLL. Signed admission, `--permissions-file` and `--discord-role-map` require a plugin build that supports them.
 
 See the [launcher CLI guide](https://github.com/Chiv2-Community/UnchainedLauncher/blob/main/UnchainedLauncher.CLI/README.md) for registry, DLL, Discord and logging controls. Check the [plugin launch options](https://github.com/Chiv2-Community/UnchainedPlugin/blob/3661b26b487b5c31f0a261bc95c3c4884cecc395/docs/launch-options.md) for game arguments supported by the development DLL.
