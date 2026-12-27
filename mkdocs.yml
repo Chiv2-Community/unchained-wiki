@@ -4,13 +4,14 @@ edit_uri: blob/main/docs/
 
 nav:
   - Home: index.md
+  - Unchained Launcher:
+    - Installation: unchained-launcher/installation.md
+    - Mod Setup: unchained-launcher/mod-setup.md
+    - Launch Options: unchained-launcher/launch-options.md
   - Server Hosting:
     - Setup Guide: server-hosting/setup-guide.md
     - Configuration: server-hosting/configuration.md
     - Moderation: server-hosting/moderation.md
-  - Unchained Launcher:
-    - Installation: unchained-launcher/installation.md
-    - Mod Setup: unchained-launcher/mod-setup.md
   - Mod Development:
     - Getting Started: mod-development/getting-started.md
     - Field Guide: 
@@ -49,6 +50,7 @@ theme:
 
 # Extensions
 markdown_extensions:
+  - tables
   - nl2br
   - footnotes
   - attr_list

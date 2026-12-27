@@ -1,64 +1,32 @@
-# Installation Guide
+# Install the Windows launcher
 
-This guide will walk you through the process of installing and running the Chivalry 2 Unchained Launcher.
+These steps cover the [v1.0.2 installer](https://github.com/Chiv2-Community/UnchainedLauncher/releases/tag/v1.0.2). If you're setting up a Linux host or scripting a launch, see [the separate launcher CLI](launch-options.md#run-the-launcher-cli).
 
-## Downloading the Launcher
+## Install
 
-[Download the Unchained Launcher](https://github.com/Chiv2-Community/UnchainedLauncher/releases/latest/download/UnchainedLauncher.exe){ .md-button }
+1. Install Chivalry 2 through Steam or Epic Games. Close the game.
+2. On the [latest release page](https://github.com/Chiv2-Community/UnchainedLauncher/releases/latest), expand **Assets** and download **UnchainedLauncher.exe**. Leave it in Downloads and run it there.
+3. Check the installation you play from. If it is missing, click **Scan for Installations**. You can also choose **Browse for other installation...** and select `Chivalry2Launcher.exe` in your game folder. For a manually added Epic installation, change the store dropdown from **Steam** to **Epic Games Store**.
+4. Click **Continue**, keep the latest stable version selected and click **Install**.
+5. Check the result for each selected installation. Click **Finish** when all selected installations succeed. For any failures, check the [installation log](#troubleshooting).
+6. Open Chivalry 2 from the same store. You should see the launcher's **Home** tab.
 
-To download the Unchained Launcher, click on the link above. Your browser may block the download; if it does, allow the download manually by clicking on the notification and selecting the option to keep the file.
+!!! warning "If Windows or your browser blocks the file"
+    Check that you downloaded the expected asset from `github.com/Chiv2-Community/UnchainedLauncher`. A reputation warning alone doesn't establish whether a file is safe. If your security software reports a threat or you cannot confirm the source, stop and ask for help.
 
-## Running the Launcher
+## Play or join a friend
 
-Once downloaded, locate the `UnchainedLauncher.exe` file and run it. Windows SmartScreen, a built-in security feature, checks downloaded files against a list of known safe programs. Because our launcher is new and not yet widely recognized, it might trigger a warning.
+- Choose **Home → Chivalry 2** for the original game.
+- Choose **Home → Chivalry 2 Unchained** for mods and community servers. For a listed server, open the in-game server browser and look for the name your friend gave you.
+- For an unlisted server, ask for the [address and game port](../server-hosting/setup-guide.md#invite-players). **Servers** in the launcher is for hosting.
 
-### How to Proceed Beyond SmartScreen
+To change what loads, see [Mod Setup](mod-setup.md) and [Launch Options](launch-options.md).
 
-If you see a SmartScreen warning:
-1. Click **"More info"**.
-2. Click **"Run anyway"** to continue with the installation.
+## Troubleshooting
 
-## Security Information
+- **Installer reports a failure:** Read **Installation Log** and click **Back** to retry the affected installation. Check the selected store and folder before continuing.
+- **The game closes during the first scan:** If the plugin reports that build information was saved and asks for a restart, start the game again from the store. For repeated failures, check the logs.
+- **Unexpected file prompt:** Choose **Cancel** if you are unsure. Read [how unmanaged files are handled](mod-setup.md#manually-installed-paks) before choosing **Remove**.
+- **Still stuck:** Use **Help → Check for Updates**. Select **Help → Open Launcher Directory** and find `unchained-launcher.log`. Ask on [Discord](https://discord.gg/chiv2unchained) with your store, launcher version, steps and the relevant error. Remove tokens, passwords, personal paths and store launch arguments before sharing.
 
-### Why Windows SmartScreen Shows a Warning
-
-Windows SmartScreen assesses the reputation of software to help protect your computer. It checks reputation and signing details rather than inspecting the file's internal code. Because our launcher uses DLL injection—a necessary process for enabling mods in Chivalry 2—and is new, SmartScreen may flag it as unfamiliar, even though it is safe.
-
-### Why Security Systems May Flag the Launcher
-
-Some security systems might flag the Unchained Launcher as potentially malicious because it involves DLL injection into Chivalry 2. This process is required to enable mods and server hosting. While DLL injection is sometimes associated with malicious behavior, our launcher is entirely safe and not intended for malicious use.
-
-### Open Source and Auditable Code
-
-All the code used in Chivalry 2 Unchained is open source and available for review. You can inspect our DLLs and related tooling on the [Chiv2-Community GitHub organization](https://github.com/chiv2-community). We encourage you to audit the code to verify its safety.
-
-## First-Time Setup
-
-When you first run the launcher, it will:
-
-1. Detect your Chivalry 2 installation
-2. Set up the necessary files for modding
-3. Present you with options for how you want to play
-
-## Using the Launcher
-
-### Mod Management
-The Unchained launcher integrates with a repository of community-made mods, allowing you to:
-
-- Browse available mods
-- Enable or disable mods with a single click
-- Automatically update mods when new versions are available
-- View mod descriptions and compatibility information
-
-### Server Hosting
-The launcher provides comprehensive server hosting capabilities:
-
-- Run a 'headless' server for Chivalry 2 on local LAN or via the internet
-- Configure custom map rotations
-- Adjust network settings including tickrate
-- Set gameplay restrictions and bot difficulty
-- Monitor server performance
-
-## Need Help?
-
-If you encounter any issues during installation or setup, please join our [Discord](https://discord.gg/chiv2unchained) for community support.
+Back up local mods and settings before using **Clean Up Installation**. It can remove files.
