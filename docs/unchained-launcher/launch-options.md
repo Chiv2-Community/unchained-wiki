@@ -45,11 +45,14 @@ This starts an Unchained client with the default plugin and framework. The CLI u
 
 ### Host a practice server
 
+!!! warning "Unlisted servers with signed admission"
+    If you use a development plugin with [signed admission](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/signed-admission.md), confirm the server browser backend runs **1.4.0 or later** before launching. Older backends list the server publicly even when you omit `--register`. Plugin v1.0.1 predates signed admission.
+
 ```powershell
 .\UnchainedLauncher.CLI.exe server --chivalry2-path "C:\Games\Chivalry 2" --platform Steam --name "Practice" --saved-dir-suffix Practice --starting-map FFA_Courtyard --description "Welcome to practice" -- --mod-map-batch 64
 ```
 
-This starts a headless server with no public listing. The terminal shows server output. Press **Ctrl+C** to stop it. To list it, insert `--register` **before** the separator. To use the normal asset batch size, remove `-- --mod-map-batch 64`.
+This starts a headless server. The terminal shows server output. Press **Ctrl+C** to stop it. To request a public listing, insert `--register` **before** the separator. To use the normal asset batch size, remove `-- --mod-map-batch 64`.
 
 For **Linux**, initialize the game once through Steam or Heroic, then close it. From the Linux publish folder, use a Linux path and executable:
 
@@ -133,4 +136,4 @@ For multiple paks or actors, use each flag once followed by space-separated valu
 - **No separate console:** The CLI sends game output to the terminal and suppresses a second console. Look under the profile's `Logs` folder for `unchained.log`. For custom logging, forward `--log4rs-yaml "C:\Logs\logging.yaml"` after creating that file. See [logging examples](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/logging.md).
 - **Version mismatch:** Building the CLI doesn't install a development DLL. Signed admission, `--permissions-file` and `--discord-role-map` require a plugin build that supports them.
 
-See the [launcher CLI guide](https://github.com/Chiv2-Community/UnchainedLauncher/blob/main/UnchainedLauncher.CLI/README.md) for registry, DLL, Discord and logging controls. Check the [plugin launch options](https://github.com/Chiv2-Community/UnchainedPlugin/blob/3661b26b487b5c31f0a261bc95c3c4884cecc395/docs/launch-options.md) for game arguments supported by the development DLL.
+See the [launcher CLI guide](https://github.com/Chiv2-Community/UnchainedLauncher/blob/main/UnchainedLauncher.CLI/README.md) for registry, DLL, Discord and logging controls. Check the [plugin launch options](https://github.com/Chiv2-Community/UnchainedPlugin/blob/e9ac8789fcf31fad964eb007760adc65da026386/docs/launch-options.md) for game arguments supported by the development DLL.

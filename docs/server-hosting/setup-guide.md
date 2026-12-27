@@ -4,6 +4,9 @@ Start with a single server and a built-in map. You'll need a Chivalry 2 installa
 
 ## Start a server in the launcher
 
+!!! warning "Before starting an unlisted server"
+    Development plugins with [signed admission](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/signed-admission.md) still register unlisted hosts. Confirm the server browser backend runs **1.4.0 or later**. Older backends publish your server even if you clear **Show in Server Browser**. Plugin v1.0.1 predates signed admission.
+
 1. Open **Servers**. Select an existing configuration or click **+** to create one.
 2. Under **Server Details**, give the server a unique name. Check **Local IP Address** with **Detect**. On a machine with a VPN or several adapters, choose the address reachable from your local network.
 3. Open **Base Configuration → Map Rotation**. Choose a map, click **Add**, then select the map you want to start on.
@@ -40,8 +43,7 @@ open 192.168.1.20:7777
 
 Internet players need your public address. Test with a friend outside your network. An unlisted server can still accept direct connections. Test any password from another client before sharing the address.
 
-!!! note "Hosts using a development plugin with signed admission"
-    An unlisted host still registers privately. Both players and host need the same reachable, compatible [admission backend](https://github.com/Chiv2-Community/UnchainedPlugin/blob/main/docs/signed-admission.md). Plugin v1.0.1 predates this requirement.
+With signed admission enabled, players and host must reach the same server browser backend, even for direct connections.
 
 ## Troubleshooting
 
